@@ -57,6 +57,15 @@
     "refresh": "Retry",
     "today": "Today"
   },
+  "sort": {
+    "byName": "Sort by Name",
+    "byStatus": "Sort by Status",
+    "byType": "Sort by Type",
+    "byPercent": "Sort by Availability",
+    "none": "No Sorting",
+    "orderAsc": "Ascending",
+    "orderDesc": "Descending"
+  },
   "login": {
     "tip": "The site is password protected. Please enter the password to view.",
     "password": "Password",

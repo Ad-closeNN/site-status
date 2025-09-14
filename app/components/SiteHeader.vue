@@ -29,7 +29,7 @@
               >
                 {{ $t("header.unknown") }}
               </span>
-              <!-- 更新频率 -->
+              <!-- 更新频率和排序控制 -->
               <n-flex v-else :size="0" class="tip" align="center">
                 <span>
                   {{ $t("header.update") }}
@@ -43,6 +43,24 @@
                 <span>
                   {{ $t("header.updateAt", { time: nextUpdateTime }) }}
                 </span>
+                <!-- 排序控制 -->
+                <n-dropdown
+                  :options="sortOptions"
+                  @select="handleSortChange"
+                  trigger="click"
+                >
+                  <n-button
+                    :focusable="false"
+                    color="#fff"
+                    quaternary
+                    circle
+                    size="small"
+                  >
+                    <template #icon>
+                      <Icon name="icon:sort" />
+                    </template>
+                  </n-button>
+                </n-dropdown>
                 <n-button
                   :focusable="false"
                   color="#fff"
@@ -86,6 +104,8 @@
 </template>
 
 <script setup lang="ts">
+import type { SortType, SortOrder } from "~/stores/status";
+
 const { t } = useI18n();
 const statusStore = useStatusStore();
 
@@ -110,6 +130,59 @@ const nextUpdateTime = computed(() => {
     ? `${minutes} ${t("meta.minute")} ${seconds} ${t("meta.second")}`
     : `${seconds} ${t("meta.second")}`;
 });
+
+// 排序选项
+const sortOptions = computed(() => [
+  {
+    label: t("sort.byName"),
+    key: "name",
+    icon: () => h(Icon, { name: "icon:sort" }),
+  },
+  {
+    label: t("sort.byStatus"),
+    key: "status",
+    icon: () => h(Icon, { name: "icon:sort" }),
+  },
+  {
+    label: t("sort.byType"),
+    key: "type",
+    icon: () => h(Icon, { name: "icon:sort" }),
+  },
+  {
+    label: t("sort.byPercent"),
+    key: "percent",
+    icon: () => h(Icon, { name: "icon:sort" }),
+  },
+  {
+    label: t("sort.none"),
+    key: "none",
+    icon: () => h(Icon, { name: "icon:sort" }),
+  },
+  {
+    type: "divider",
+  },
+  {
+    label: t("sort.orderAsc"),
+    key: "order-asc",
+    icon: () => h(Icon, { name: "icon:sort" }),
+  },
+  {
+    label: t("sort.orderDesc"),
+    key: "order-desc",
+    icon: () => h(Icon, { name: "icon:sort" }),
+  },
+]);
+
+// 处理排序变化
+const handleSortChange = (key: string) => {
+  if (key.startsWith("order-")) {
+    // 切换排序顺序
+    statusStore.sortOrder = key === "order-asc" ? "asc" : "desc";
+  } else {
+    // 设置排序类型
+    statusStore.sortType = key as SortType;
+  }
+};
 
 // 更新数据
 const refresh = async () => {

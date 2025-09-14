@@ -150,6 +150,7 @@
 
 <script setup lang="ts">
 import type { SiteStatusType, SiteType } from "~~/types/main";
+import { sortSiteData } from "~/utils/sort";
 
 const { t } = useI18n();
 const statusStore = useStatusStore();
@@ -172,10 +173,13 @@ const siteTypeMap = computed(() => ({
   5: { tag: "HEARTBEAT", text: t("card.type.HEARTBEAT") },
 }));
 
-// 全部站点数据
-const siteData = computed<SiteStatusType[] | undefined>(
-  () => statusStore.siteData?.data,
-);
+// 全部站点数据（带排序）
+const siteData = computed<SiteStatusType[] | undefined>(() => {
+  const rawData = statusStore.siteData?.data;
+  if (!rawData) return undefined;
+  
+  return sortSiteData(rawData, statusStore.sortType, statusStore.sortOrder);
+});
 
 // 当天站点状态
 const getDayStatus = (percent: number): SiteType => {

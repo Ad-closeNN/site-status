@@ -57,6 +57,15 @@
     "refresh": "재시도",
     "today": "오늘"
   },
+  "sort": {
+    "byName": "이름으로 정렬",
+    "byStatus": "상태로 정렬",
+    "byType": "유형으로 정렬",
+    "byPercent": "가동률로 정렬",
+    "none": "정렬 없음",
+    "orderAsc": "오름차순",
+    "orderDesc": "내림차순"
+  },
   "login": {
     "tip": "사이트는 비밀번호로 보호되어 있습니다. 비밀번호를 입력하여 확인하십시오.",
     "password": "비밀번호",
